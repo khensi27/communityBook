@@ -10,7 +10,6 @@ $user_id = $_SESSION['user_id'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remove'])) {
     $cart_id = intval($_POST['cart_id']);
-
     $conn->query("DELETE FROM cart_items WHERE cart_id = $cart_id AND user_id = $user_id");
     redirect('cart.php');
 }
@@ -47,6 +46,7 @@ while ($item = $result->fetch_assoc()) {
 </head>
 <body>
 
+    <!-- NAVBAR -->
     <nav class="navbar">
         <div class="logo">📚 CommunityBooks</div>
         <div class="nav-links">
@@ -54,7 +54,7 @@ while ($item = $result->fetch_assoc()) {
             <a href="browser.php">Browse</a>
             <a href="create-list.php">Sell</a>
             <a href="cart.php">
-                 Cart
+                🛒 Cart
                 <?php if (count($items) > 0): ?>
                     <span style="background:#e67e22;color:white;border-radius:50%;padding:1px 6px;font-size:11px;">
                         <?= count($items) ?>
@@ -66,7 +66,7 @@ while ($item = $result->fetch_assoc()) {
     </nav>
 
     <div class="page-wrapper">
-        <h2 class="page-title">My Cart</h2>
+        <h2 class="page-title">🛒 My Cart</h2>
 
         <?php if (empty($items)): ?>
 
@@ -81,12 +81,10 @@ while ($item = $result->fetch_assoc()) {
 
             <div class="cart-layout">
 
-             
                 <div class="cart-items">
                     <?php foreach ($items as $item): ?>
                         <div class="cart-item">
 
-                            
                             <?php if ($item['image']): ?>
                                 <img src="<?= htmlspecialchars($item['image']) ?>"
                                      class="item-image"
@@ -96,7 +94,6 @@ while ($item = $result->fetch_assoc()) {
                                 <div class="item-image">📖</div>
                             <?php endif; ?>
 
-                            
                             <div class="item-details">
                                 <div class="item-title">
                                     <a href="listing.php?id=<?= $item['listing_id'] ?>"
@@ -110,11 +107,9 @@ while ($item = $result->fetch_assoc()) {
                                 </div>
                             </div>
 
-                            
                             <div class="item-right">
                                 <div class="item-price">R<?= number_format($item['price'], 2) ?></div>
 
-                               
                                 <form method="POST" action="cart.php">
                                     <input type="hidden" name="cart_id" value="<?= $item['cart_id'] ?>">
                                     <button type="submit" name="remove" class="btn-remove">Remove</button>
@@ -148,7 +143,7 @@ while ($item = $result->fetch_assoc()) {
                         </div>
                     </div>
 
-                    <button class="btn-checkout">Proceed to Checkout</button>
+                    <a href="checkout.php" class="btn-checkout" style="display:block;text-align:center;text-decoration:none;">Proceed to Checkout</a>
                     <a href="browser.php" class="btn-continue">← Continue Shopping</a>
                 </div>
 
@@ -158,7 +153,7 @@ while ($item = $result->fetch_assoc()) {
     </div>
 
     <footer class="footer">
-           © Copyrights: 2026 </> Coded by Khensy
+        © Copyrights: 2026 </> Coded by Khensy
     </footer>
 
 </body>
