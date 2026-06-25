@@ -9,7 +9,6 @@ descriptionField.addEventListener("input", function () {
   const length = descriptionField.value.length;
   charCountSpan.textContent = length;
 
- 
   if (length >= MAX_CHARS - 50) {
     charCountLabel.classList.add("near-limit");
   } else {
@@ -17,20 +16,18 @@ descriptionField.addEventListener("input", function () {
   }
 });
 
-
 const uploadArea = document.getElementById("upload-area");
 const fileInput = document.getElementById("images");
 const previewArea = document.getElementById("image-preview");
-
 
 uploadArea.addEventListener("click", function () {
   fileInput.click();
 });
 
+
 fileInput.addEventListener("change", function () {
   showPreviews(fileInput.files);
 });
-
 
 uploadArea.addEventListener("dragover", function (e) {
   e.preventDefault(); 
@@ -48,7 +45,6 @@ uploadArea.addEventListener("drop", function (e) {
   showPreviews(e.dataTransfer.files); 
 });
 
-
 function showPreviews(files) {
   previewArea.innerHTML = ""; 
 
@@ -58,13 +54,12 @@ function showPreviews(files) {
   for (let i = 0; i < maxFiles; i++) {
     const file = files[i];
 
-  s
     if (!file.type.startsWith("image/")) continue;
 
     const reader = new FileReader();
 
     reader.onload = function (e) {
-     
+      
       const wrapper = document.createElement("div");
       wrapper.classList.add("preview-thumb");
 
@@ -79,12 +74,13 @@ function showPreviews(files) {
         wrapper.appendChild(badge);
       }
 
+      
       const removeBtn = document.createElement("button");
       removeBtn.classList.add("remove-img");
       removeBtn.textContent = "×";
       removeBtn.type = "button";
 
-      
+
       removeBtn.addEventListener("click", function () {
         wrapper.remove();
       });
